@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Breadcrumbs">
+  {% for crumb in breadcrumbs %}
+    <a href="{{ crumb.url }}">{{ crumb.name }}</a>{% if not loop.last %}<span>/</span>{% endif %}
+  {% endfor %}
+</nav>
+
+<section class="actions-grid">
+  <form method="post" action="{{ url_for('mkdir') }}">
+    <h2>Create directory</h2>
+    <input type="hidden" name="current_path" value="{{ current_rel }}">
+    <input name="dirname" placeholder="demo" required>
+    <button type="submit">Create</button>
+  </form>
+
+  <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+    <h2>Upload file</h2>
+    <input type="hidden" name="current_path" value="{{ current_rel }}">
+    <input type="file" name="file" required>
+    <p class="hint">Limit: {{ max_upload_mb }} MB. Existing files are overwritten.</p>
+    <button type="submit">Upload</button>
+  </form>
+
+  <form method="post" action="{{ url_for('create_file') }}">
+    <h2>Create text file</h2>
+    <input type="hidden" name="current_path" value="{{ current_rel }}">
+    <input name="filename" placeholder="memo.txt" required>
+    <textarea name="body" rows="5" placeholder="hello from s3 files"></textarea>
+    <button type="submit">Save</button>
+  </form>
+</section>
+
+<section>
+  <h2>Files</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Size</th>
+        <th>Updated</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entry in entries %}
+        <tr>
+          <td>
+            {% if entry.kind == "directory" %}
+              <a href="{{ url_for('browse', subpath=entry.relpath) }}">{{ entry.name }}</a>
+            {% else %}
+              {{ entry.name }}
+            {% endif %}
+          </td>
+          <td>{{ entry.kind }}</td>
+          <td>{% if entry.size != "" %}{{ entry.size }} bytes{% endif %}</td>
+          <td>{{ entry.mtime }}</td>
+          <td class="table-actions">
+            {% if entry.is_text %}
+              <a class="button" href="{{ url_for('view_file', subpath=entry.relpath) }}">View/Edit</a>
+            {% endif %}
+            {% if entry.kind == "file" %}
+              <a class="button" href="{{ url_for('download', subpath=entry.relpath) }}">Download</a>
+            {% endif %}
+            <form method="post" action="{{ url_for('rename') }}" class="inline-form">
+              <input type="hidden" name="source_path" value="{{ entry.relpath }}">
+              <input name="new_name" value="{{ entry.name }}" aria-label="New name for {{ entry.name }}" required>
+              <button type="submit">Rename</button>
+            </form>
+            <a class="button danger" href="{{ url_for('confirm_delete', subpath=entry.relpath) }}">Delete</a>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="empty">This directory is empty.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="hint">Rename is executed as filesystem rename, without S3 API calls.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Breadcrumbs">
+  {% for crumb in breadcrumbs %}
+    <a href="{{ crumb.url }}">{{ crumb.name }}</a>{% if not loop.last %}<span>/</span>{% endif %}
+  {% endfor %}
+  <span>/</span><span>{{ file_name }}</span>
+</nav>
+
+<section>
+  <h2>{{ file_name }}</h2>
+  {% if too_large %}
+    <div class="alert warning">This file is too large to display in the browser. Download it instead.</div>
+    <a class="button" href="{{ url_for('download', subpath=file_rel) }}">Download</a>
+  {% else %}
+    <form method="post" action="{{ url_for('edit_file', subpath=file_rel) }}">
+      <textarea name="body" rows="24" class="editor">{{ content }}</textarea>
+      <div class="form-actions">
+        <button type="submit">Save changes</button>
+        <a class="button" href="{{ url_for('download', subpath=file_rel) }}">Download</a>
+        <a class="button" href="{{ browse_url(parent_rel) }}">Back</a>
+      </div>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

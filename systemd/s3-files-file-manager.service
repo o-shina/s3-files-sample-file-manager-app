@@ -1,0 +1,19 @@
+[Unit]
+Description=S3 Files File Manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/opt/s3-files-sample-file-manager-app
+Environment=STORAGE_ROOT=/mnt/s3files
+Environment=PORT=8000
+Environment=FLASK_SECRET_KEY=change-this-dev-sample-secret
+ExecStart=/opt/s3-files-sample-file-manager-app/.venv/bin/gunicorn --bind 0.0.0.0:8000 app:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

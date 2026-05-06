@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "S3 Files File Manager" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="page-header">
+    <h1>S3 Files File Manager</h1>
+    <p>This app does not use the S3 SDK. It operates mounted S3 Files on EC2 as a normal filesystem.</p>
+  </header>
+
+  <main>
+    <section class="status-panel">
+      <div><strong>STORAGE_ROOT:</strong> <code>{{ storage_root }}</code></div>
+      {% if current_rel is defined %}
+        <div><strong>Current path:</strong> <code>/{{ current_rel }}</code></div>
+      {% endif %}
+      {% if not storage_status.ok %}
+        <div class="alert error">{{ storage_status.message }}</div>
+      {% endif %}
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <section class="flash">
+          {% for message in messages %}
+            <div>{{ message }}</div>
+          {% endfor %}
+        </section>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

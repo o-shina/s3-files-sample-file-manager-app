@@ -1,0 +1,186 @@
+body {
+  margin: 0;
+  color: #202124;
+  background: #f7f8fa;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+main,
+.page-header {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.page-header {
+  padding-top: 28px;
+}
+
+h1,
+h2 {
+  margin: 0 0 12px;
+}
+
+section,
+.status-panel,
+.flash,
+.breadcrumbs {
+  background: #fff;
+  border: 1px solid #d7dce2;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  padding: 16px;
+}
+
+.breadcrumbs a {
+  color: #075985;
+  font-weight: 600;
+}
+
+.breadcrumbs span {
+  margin: 0 6px;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+input,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #aeb7c2;
+  border-radius: 6px;
+  padding: 9px 10px;
+  font: inherit;
+  margin-bottom: 10px;
+}
+
+textarea.editor {
+  min-height: 420px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+button,
+.button {
+  display: inline-block;
+  border: 1px solid #0f6e8c;
+  border-radius: 6px;
+  background: #0f6e8c;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.2;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+
+button.danger,
+.button.danger {
+  border-color: #b42318;
+  background: #b42318;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eef2f7;
+}
+
+.table-actions {
+  min-width: 420px;
+}
+
+.inline-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 4px;
+}
+
+.inline-form input {
+  width: 180px;
+  margin: 0;
+}
+
+.hint {
+  color: #5f6b7a;
+  font-size: 0.92rem;
+}
+
+.alert {
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.error {
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  color: #912018;
+}
+
+.warning {
+  background: #fffaeb;
+  border: 1px solid #fedf89;
+  color: #93370d;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.empty {
+  color: #5f6b7a;
+  text-align: center;
+}
+
+code {
+  background: #eef2f7;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+@media (max-width: 760px) {
+  .table-actions,
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  td {
+    border-bottom: 0;
+    padding: 6px 0;
+  }
+
+  tr {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 0;
+  }
+
+  .inline-form {
+    display: flex;
+    margin: 8px 0;
+  }
+}

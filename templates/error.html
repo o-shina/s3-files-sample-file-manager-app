@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h2>{{ title }}</h2>
+  <div class="alert error">{{ message }}</div>
+  <p>Check that STORAGE_ROOT exists, is mounted, and is writable by the service user.</p>
+</section>
+{% endblock %}
